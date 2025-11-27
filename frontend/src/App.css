@@ -1,0 +1,88 @@
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+}
+
+.landing-page {
+  display: flex;
+  width: 100%;
+  min-height: calc(100vh - 80px);
+  /* Adjust based on header height */
+}
+
+.main-content {
+  flex: 1;
+  margin-left: 250px;
+  /* Width of sidebar */
+  padding: 2rem;
+  background: #f5f7fa;
+  min-height: calc(100vh - 80px);
+  transition: margin-left 0.3s ease;
+}
+
+/* Remove padding for Resume Builder full-width layout */
+.main-content:has(.resume-builder) {
+  padding: 0;
+  background: white;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 70px;
+    /* Collapsed sidebar width */
+    padding: 1rem;
+  }
+}
+
+/* Legacy styles - keeping for compatibility */
+#root {
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
