@@ -1,145 +1,249 @@
 .sidebar {
-    width: 250px;
+    width: 260px;
     height: 100vh;
-    background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
+    background: linear-gradient(180deg, #1e1b4b 0%, #312e81 100%);
+    /* Indigo 950 to 900 */
     color: white;
     display: flex;
     flex-direction: column;
     position: fixed;
     left: 0;
     top: 0;
-    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.2);
     z-index: 100;
+    backdrop-filter: blur(10px);
 }
 
 .sidebar-header {
-    padding: 2rem 1.5rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 2.5rem 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .sidebar-header h3 {
     margin: 0;
-    font-size: 1.3rem;
-    font-weight: 600;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(to right, #818cf8, #c084fc);
+    background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    background-clip: text;
+    letter-spacing: -0.02em;
 }
 
 .sidebar-nav {
     flex: 1;
-    padding: 1.5rem 0;
+    padding: 2rem 1rem;
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.75rem;
 }
 
 .sidebar-tab {
     display: flex;
     align-items: center;
     gap: 1rem;
-    padding: 1rem 1.5rem;
+    padding: 1rem 1.25rem;
     background: transparent;
     border: none;
-    color: rgba(255, 255, 255, 0.7);
+    color: #94a3b8;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     text-align: left;
-    font-size: 1rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    border-radius: 0.75rem;
     position: relative;
-}
-
-.sidebar-tab::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 4px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    transform: scaleY(0);
-    transition: transform 0.3s ease;
+    overflow: hidden;
 }
 
 .sidebar-tab:hover {
     background: rgba(255, 255, 255, 0.05);
     color: white;
+    transform: translateX(4px);
 }
 
 .sidebar-tab.active {
-    background: rgba(255, 255, 255, 0.1);
+    background: linear-gradient(90deg, rgba(99, 102, 241, 0.2) 0%, rgba(139, 92, 246, 0.2) 100%);
     color: white;
-}
-
-.sidebar-tab.active::before {
-    transform: scaleY(1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .tab-icon {
-    font-size: 1.3rem;
+    font-size: 1.25rem;
     display: flex;
     align-items: center;
     justify-content: center;
     width: 24px;
+    transition: transform 0.3s ease;
 }
 
-.tab-label {
-    font-weight: 500;
+.sidebar-tab:hover .tab-icon {
+    transform: scale(1.1);
 }
 
 .sidebar-footer {
     padding: 1.5rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(0, 0, 0, 0.2);
 }
 
 .logout-btn {
     display: flex;
     align-items: center;
     gap: 1rem;
-    padding: 1rem 1.5rem;
-    background: rgba(231, 76, 60, 0.1);
-    border: 1px solid rgba(231, 76, 60, 0.3);
-    border-radius: 8px;
-    color: #e74c3c;
+    padding: 1rem;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    border-radius: 0.75rem;
+    color: #fca5a5;
     cursor: pointer;
     transition: all 0.3s ease;
     width: 100%;
-    font-size: 1rem;
+    font-size: 0.95rem;
+    font-weight: 600;
 }
 
 .logout-btn:hover {
-    background: rgba(231, 76, 60, 0.2);
-    border-color: rgba(231, 76, 60, 0.5);
+    background: rgba(239, 68, 68, 0.2);
+    border-color: rgba(239, 68, 68, 0.4);
+    color: #fecaca;
     transform: translateY(-2px);
 }
 
-.logout-btn .tab-icon {
-    font-size: 1.3rem;
-}
+/* ============================================
+   RESPONSIVE MEDIA QUERIES
+   ============================================ */
 
-.logout-btn .tab-label {
-    font-weight: 500;
-}
-
-/* Responsive Design */
-@media (max-width: 768px) {
+/* Tablet (768px - 1023px) - Collapsed sidebar */
+@media (max-width: 1023px) {
     .sidebar {
-        width: 70px;
+        width: 80px;
     }
 
-    .sidebar-header h3,
+    .sidebar-header {
+        padding: 2rem 1rem;
+    }
+
+    .sidebar-header h3 {
+        font-size: 1.2rem;
+        text-align: center;
+    }
+
+    .sidebar-nav {
+        padding: 1.5rem 0.5rem;
+    }
+
+    .sidebar-tab {
+        padding: 1rem;
+        justify-content: center;
+    }
+
     .tab-label {
         display: none;
     }
 
-    .sidebar-tab,
+    .tab-icon {
+        font-size: 1.4rem;
+        margin: 0;
+    }
+
     .logout-btn {
         justify-content: center;
         padding: 1rem;
     }
 
+    .logout-btn .tab-label {
+        display: none;
+    }
+}
+
+/* Mobile Large (481px - 767px) - Further collapsed */
+@media (max-width: 767px) {
+    .sidebar {
+        width: 60px;
+    }
+
+    .sidebar-header {
+        padding: 1.5rem 0.5rem;
+    }
+
+    .sidebar-header h3 {
+        display: none;
+    }
+
+    .sidebar-nav {
+        padding: 1rem 0.25rem;
+        gap: 0.5rem;
+    }
+
+    .sidebar-tab {
+        padding: 0.875rem 0.5rem;
+        border-radius: 0.5rem;
+    }
+
     .tab-icon {
-        margin: 0;
+        font-size: 1.5rem;
+        width: auto;
+    }
+
+    .sidebar-footer {
+        padding: 1rem 0.5rem;
+    }
+
+    .logout-btn {
+        padding: 0.875rem 0.5rem;
+    }
+}
+
+/* Mobile Small (max-width: 480px) - Minimal sidebar */
+@media (max-width: 480px) {
+    .sidebar {
+        width: 0;
+        overflow: hidden;
+        box-shadow: none;
+        position: fixed;
+        transition: width 0.3s ease;
+    }
+
+    /* Show sidebar when active/toggled (requires JS implementation) */
+    .sidebar.mobile-active {
+        width: 240px;
+        box-shadow: 4px 0 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .sidebar.mobile-active .sidebar-header h3,
+    .sidebar.mobile-active .tab-label {
+        display: block;
+    }
+
+    .sidebar.mobile-active .sidebar-tab {
+        justify-content: flex-start;
+        gap: 1rem;
+        padding: 1rem 1.25rem;
+    }
+
+    .sidebar.mobile-active .tab-icon {
+        font-size: 1.25rem;
+        width: 24px;
+    }
+
+    .sidebar.mobile-active .logout-btn {
+        justify-content: flex-start;
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    /* Touch-friendly buttons */
+    .sidebar-tab,
+    .logout-btn {
+        min-height: 44px;
+    }
+}
+
+/* Extra Small Mobile (max-width: 360px) */
+@media (max-width: 360px) {
+    .sidebar.mobile-active {
+        width: 100%;
     }
 }

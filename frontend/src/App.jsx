@@ -9,6 +9,7 @@ import Sidebar from './components/Sidebar';
 import History from './components/History';
 import ResumeBuilder from './components/ResumeBuilder';
 import MyResume from './components/MyResume';
+import JobDescriptionAnalyzer from './components/JobDescriptionAnalyzer';
 import { AuthProvider } from './context/AuthContext';
 import './App.css';
 
@@ -57,6 +58,7 @@ function App() {
                         {activeTab === 'builder' && <ResumeBuilder />}
                         {activeTab === 'history' && <History />}
                         {activeTab === 'my-resume' && <MyResume />}
+                        {activeTab === 'job-description' && <JobDescriptionAnalyzer />}
                       </div>
                     </div>
                   </PrivateRoute>

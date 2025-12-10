@@ -5,7 +5,7 @@
     border: 1px solid #ddd;
     border-radius: 8px;
     background-color: #fff;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .auth-container h2 {
@@ -27,7 +27,8 @@
     padding: 8px;
     border: 1px solid #ccc;
     border-radius: 4px;
-    box-sizing: border-box; /* Ensures padding doesn't affect width */
+    box-sizing: border-box;
+    /* Ensures padding doesn't affect width */
 }
 
 .auth-container button {
@@ -54,4 +55,77 @@
 .auth-container p {
     text-align: center;
     margin-top: 15px;
+}
+
+/* ============================================
+   RESPONSIVE MEDIA QUERIES
+   ============================================ */
+
+/* Tablet (768px - 1023px) */
+@media (max-width: 1023px) {
+    .auth-container {
+        max-width: 380px;
+        margin: 40px auto;
+        padding: 1.75rem;
+    }
+}
+
+/* Mobile Large (481px - 767px) */
+@media (max-width: 767px) {
+    .auth-container {
+        max-width: 350px;
+        margin: 30px auto;
+        padding: 1.5rem;
+    }
+
+    .auth-container h2 {
+        font-size: 1.5rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .form-group {
+        margin-bottom: 12px;
+    }
+}
+
+/* Mobile Small (320px - 480px) */
+@media (max-width: 480px) {
+    .auth-container {
+        max-width: 100%;
+        margin: 1rem;
+        padding: 1.25rem;
+    }
+
+    .auth-container h2 {
+        font-size: 1.35rem;
+        margin-bottom: 1rem;
+    }
+
+    .form-group input {
+        padding: 0.75rem;
+        font-size: 0.95rem;
+    }
+
+    .auth-container button {
+        padding: 0.875rem;
+        font-size: 0.95rem;
+        min-height: 44px;
+        /* Touch-friendly */
+    }
+
+    .form-group label {
+        font-size: 0.9rem;
+    }
+}
+
+/* Extra Small Mobile (max-width: 360px) */
+@media (max-width: 360px) {
+    .auth-container {
+        margin: 0.75rem;
+        padding: 1rem;
+    }
+
+    .auth-container h2 {
+        font-size: 1.25rem;
+    }
 }

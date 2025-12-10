@@ -1,4 +1,5 @@
 from flask import Flask, request, jsonify, send_from_directory
+import sys
 from flask_cors import CORS
 from werkzeug.utils import secure_filename
 import os
@@ -58,7 +59,7 @@ def upload_file():
         try:
             # Call Python analyzer script
             result = subprocess.run(
-                ['python', '../python_service/analyzer.py', absolute_filepath],
+                [sys.executable, '../python_service/analyzer.py', absolute_filepath],
                 capture_output=True,
                 text=True,
                 timeout=30
@@ -96,6 +97,41 @@ def upload_file():
             except:
                 pass
             return jsonify({'error': str(e)}), 500
+
+# Job Description Analysis Route
+@app.route('/api/analyze-jd', methods=['POST'])
+def analyze_job_description():
+    try:
+        data = request.get_json()
+        jd_text = data.get('jobDescription', '')
+        
+        if not jd_text or not jd_text.strip():
+            return jsonify({'error': 'Job description text is required'}), 400
+        
+        # Call Python analyzer script
+        result = subprocess.run(
+            [sys.executable, '../python_service/jd_analyzer.py', jd_text],
+            capture_output=True,
+            text=True,
+            timeout=30
+        )
+        
+        if result.returncode != 0:
+            error_message = result.stderr if result.stderr else 'Analysis failed'
+            return jsonify({'error': 'Analysis failed', 'details': error_message}), 500
+        
+        # Parse and return results
+        try:
+            analysis_results = json.loads(result.stdout)
+            return jsonify(analysis_results), 200
+        except json.JSONDecodeError as e:
+            print(f"Error parsing JSON: {e}")
+            return jsonify({'error': 'Invalid response from analyzer', 'raw': result.stdout}), 500
+            
+    except subprocess.TimeoutExpired:
+        return jsonify({'error': 'Analysis timeout'}), 500
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)

@@ -5,3 +5,6 @@ bcrypt==4.1.2
 tinydb==4.8.0
 python-dotenv==1.0.0
 Werkzeug==3.0.1
+python-docx
+spacy
+pdfminer.six

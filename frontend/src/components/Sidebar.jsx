@@ -50,6 +50,14 @@ const Sidebar = ({ activeTab, onTabChange }) => {
                     <span className="tab-icon">👤</span>
                     <span className="tab-label">My Resume</span>
                 </button>
+
+                <button
+                    className={`sidebar-tab ${activeTab === 'job-description' ? 'active' : ''}`}
+                    onClick={() => onTabChange('job-description')}
+                >
+                    <span className="tab-icon">💼</span>
+                    <span className="tab-label">Job Description Keywords Finder</span>
+                </button>
             </nav>
 
             <div className="sidebar-footer">

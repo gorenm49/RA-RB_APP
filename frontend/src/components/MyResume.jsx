@@ -124,7 +124,7 @@ const MyResume = () => {
 
     return (
         <div className="resume-builder">
-            <div className="preview-section" style={{ width: '100%', borderLeft: 'none' }}>
+            <div className="preview-section" style={{ width: '100%', borderLeft: 'none', padding: '2rem' }}>
                 <div className="preview-header">
                     <h3>My Resume</h3>
                     <div className="preview-actions">
@@ -138,7 +138,13 @@ const MyResume = () => {
                     </div>
                 </div>
 
-                <div className="resume-preview" id="resume-preview">
+                <div className="resume-preview" id="resume-preview" style={{
+                    width: '100%',
+                    background: 'white',
+                    padding: '2rem',
+                    boxShadow: '0 4px 16px rgba(0,0,0,0.1)',
+                    borderRadius: '8px'
+                }}>
                     {/* Personal Info */}
                     <div className="preview-header-section">
                         <h1 className="preview-name">{resumeData.personalInfo.fullName || 'Your Name'}</h1>

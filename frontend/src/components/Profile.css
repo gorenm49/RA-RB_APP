@@ -180,3 +180,134 @@
     font-size: 0.9rem;
     text-align: center;
 }
+
+/* ============================================
+   RESPONSIVE MEDIA QUERIES
+   ============================================ */
+
+/* Tablet (768px - 1023px) */
+@media (max-width: 1023px) {
+    .profile-modal {
+        max-width: 480px;
+        padding: 1.875rem;
+    }
+}
+
+/* Mobile Large (481px - 767px) */
+@media (max-width: 767px) {
+    .profile-modal {
+        max-width: 450px;
+        width: 92%;
+        padding: 1.75rem;
+    }
+
+    .profile-header h2 {
+        font-size: 1.5rem;
+    }
+
+    .form-row {
+        flex-direction: column;
+    }
+
+    .profile-pic-preview {
+        width: 90px;
+        height: 90px;
+    }
+
+    .profile-pic-placeholder {
+        font-size: 2.25rem;
+    }
+}
+
+/* Mobile Small (320px - 480px) */
+@media (max-width: 480px) {
+    .profile-modal {
+        width: 95%;
+        max-width: none;
+        padding: 1.5rem;
+        max-height: 95vh;
+    }
+
+    .profile-header {
+        margin-bottom: 1.25rem;
+    }
+
+    .profile-header h2 {
+        font-size: 1.35rem;
+    }
+
+    .close-btn {
+        font-size: 1.35rem;
+    }
+
+    .profile-form {
+        gap: 0.875rem;
+    }
+
+    .profile-pic-section {
+        margin-bottom: 0.75rem;
+    }
+
+    .profile-pic-preview {
+        width: 80px;
+        height: 80px;
+        border-width: 2px;
+    }
+
+    .profile-pic-placeholder {
+        font-size: 2rem;
+    }
+
+    .upload-btn {
+        font-size: 0.85rem;
+    }
+
+    .form-group label {
+        font-size: 0.85rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        padding: 0.7rem;
+        font-size: 0.95rem;
+    }
+
+    .save-btn,
+    .logout-btn-profile {
+        padding: 0.75rem;
+        font-size: 0.95rem;
+        min-height: 44px;
+        /* Touch-friendly */
+    }
+
+    .error-msg,
+    .success-msg {
+        font-size: 0.85rem;
+    }
+}
+
+/* Extra Small Mobile (max-width: 360px) */
+@media (max-width: 360px) {
+    .profile-modal {
+        padding: 1.25rem;
+    }
+
+    .profile-header h2 {
+        font-size: 1.25rem;
+    }
+
+    .profile-pic-preview {
+        width: 70px;
+        height: 70px;
+    }
+
+    .profile-pic-placeholder {
+        font-size: 1.75rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        padding: 0.65rem;
+        font-size: 0.9rem;
+    }
+}

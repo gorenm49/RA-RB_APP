@@ -130,23 +130,149 @@
     box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
 }
 
-/* Responsive Design */
-@media (max-width: 768px) {
+/* ============================================
+   RESPONSIVE MEDIA QUERIES
+   ============================================ */
+
+/* Tablet (768px - 1023px) */
+@media (max-width: 1023px) {
     .history-container {
-        padding: 1rem;
+        padding: 1.75rem;
+        max-width: 1000px;
+    }
+
+    .history-header h2 {
+        font-size: 1.875rem;
+    }
+}
+
+/* Mobile Large (481px - 767px) */
+@media (max-width: 767px) {
+    .history-container {
+        padding: 1.5rem;
+    }
+
+    .history-header h2 {
+        font-size: 1.75rem;
+    }
+
+    .history-subtitle {
+        font-size: 0.95rem;
     }
 
     .history-item {
         flex-direction: column;
         align-items: flex-start;
         gap: 1rem;
+        padding: 1.25rem;
+    }
+
+    .history-item-icon {
+        font-size: 1.75rem;
+        width: 45px;
+        height: 45px;
     }
 
     .history-item-score {
-        align-self: flex-end;
+        align-self: stretch;
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 0.75rem 1rem;
+    }
+
+    .score-value {
+        font-size: 1.35rem;
     }
 
     .view-btn {
         width: 100%;
+        padding: 0.875rem 1.25rem;
+    }
+}
+
+/* Mobile Small (320px - 480px) */
+@media (max-width: 480px) {
+    .history-container {
+        padding: 1rem;
+    }
+
+    .history-header {
+        margin-bottom: 1.5rem;
+    }
+
+    .history-header h2 {
+        font-size: 1.5rem;
+    }
+
+    .history-subtitle {
+        font-size: 0.9rem;
+    }
+
+    .empty-state {
+        padding: 3rem 1.5rem;
+    }
+
+    .empty-icon {
+        font-size: 3rem;
+    }
+
+    .empty-state h3 {
+        font-size: 1.25rem;
+    }
+
+    .history-list {
+        gap: 0.875rem;
+    }
+
+    .history-item {
+        padding: 1rem;
+    }
+
+    .history-item-icon {
+        font-size: 1.5rem;
+        width: 40px;
+        height: 40px;
+    }
+
+    .history-item-title {
+        font-size: 1rem;
+    }
+
+    .history-item-date {
+        font-size: 0.85rem;
+    }
+
+    .score-value {
+        font-size: 1.25rem;
+    }
+
+    .score-label {
+        font-size: 0.7rem;
+    }
+
+    .view-btn {
+        padding: 0.75rem 1rem;
+        font-size: 0.95rem;
+        min-height: 44px;
+        /* Touch-friendly */
+    }
+}
+
+/* Extra Small Mobile (max-width: 360px) */
+@media (max-width: 360px) {
+    .history-container {
+        padding: 0.75rem;
+    }
+
+    .history-header h2 {
+        font-size: 1.35rem;
+    }
+
+    .history-item {
+        padding: 0.875rem;
+    }
+
+    .history-item-title {
+        font-size: 0.95rem;
     }
 }
